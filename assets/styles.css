@@ -310,8 +310,10 @@ code{
   font-size: inherit;
 }
 
-/* Wide tables scroll sideways instead of squeezing the page.
-   post.html wraps every rendered table in .table-scroll. */
+/* post.html wraps every rendered table in .table-scroll. Narrow tables behave
+   exactly as before; a table with too many columns to fit the text column gets
+   .is-wide, which breaks it out to the same width as a "wide" image and
+   compacts the cells so it fits instead of being chopped off. */
 .post-content .table-scroll{
   overflow-x: auto;
   margin: 18px 0 22px;
@@ -323,9 +325,37 @@ code{
   margin: 18px 0 22px;
   font-size: 14px;
 }
-.post-content .table-scroll > table{
-  margin: 0;
-  min-width: 560px; /* below this the columns become unreadable; scroll instead */
+.post-content .table-scroll > table{ margin: 0; }
+
+/* Break out to the width a "full" image uses — the widest the layout allows. */
+.post-content .table-scroll.is-wide{
+  width: min(1180px, 94vw);
+  max-width: min(1180px, 94vw);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.post-content .table-scroll.is-wide > table{
+  font-size: 12.5px;
+  min-width: 100%;
+  width: max-content; /* size to content, then scroll only if still too wide */
+}
+.post-content .table-scroll.is-wide th,
+.post-content .table-scroll.is-wide td{
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+
+/* Keep the scrollbar visible: macOS hides overlay scrollbars, which made a
+   clipped table look broken rather than scrollable. */
+.post-content .table-scroll.is-scrollable{ scrollbar-width: thin; }
+.post-content .table-scroll.is-scrollable::-webkit-scrollbar{ height: 9px; }
+.post-content .table-scroll.is-scrollable::-webkit-scrollbar-track{
+  background: rgba(47, 93, 80, 0.07);
+  border-radius: 999px;
+}
+.post-content .table-scroll.is-scrollable::-webkit-scrollbar-thumb{
+  background: rgba(47, 93, 80, 0.34);
+  border-radius: 999px;
 }
 .post-content th,
 .post-content td{

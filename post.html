@@ -99,14 +99,22 @@
       wireLightbox();
     })();
 
-    // Wide tables (many columns) get a horizontal scroll container so they
-    // never squash the page on a narrow screen.
+    // Tables get a horizontal scroll container so they never squash the page.
+    // A table too wide for the text column is also widened to the same size as
+    // a "wide" image; if it still doesn't fit, we show a real scrollbar so it
+    // reads as scrollable instead of chopped off.
     function wrapTables() {
       document.querySelectorAll(".post-content table").forEach((table) => {
         const wrap = document.createElement("div");
         wrap.className = "table-scroll";
         table.parentNode.insertBefore(wrap, table);
         wrap.appendChild(table);
+
+        if (table.scrollWidth > wrap.clientWidth + 1) wrap.classList.add("is-wide");
+        // Re-measure after the breakout + compact cells have applied.
+        requestAnimationFrame(() => {
+          wrap.classList.toggle("is-scrollable", table.scrollWidth > wrap.clientWidth + 1);
+        });
       });
     }
 
