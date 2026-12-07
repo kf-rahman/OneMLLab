@@ -95,8 +95,20 @@
       document.getElementById("post-byline").innerHTML =
         `<span>By ${esc(data.author || "Kazi Rahman")}</span><span class="dot"></span><span>${fmt(data.post_date)}</span>`;
       document.getElementById("post-content").innerHTML = md.render(data.body || "");
+      wrapTables();
       wireLightbox();
     })();
+
+    // Wide tables (many columns) get a horizontal scroll container so they
+    // never squash the page on a narrow screen.
+    function wrapTables() {
+      document.querySelectorAll(".post-content table").forEach((table) => {
+        const wrap = document.createElement("div");
+        wrap.className = "table-scroll";
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
 
     // Click any post image to view it full-size.
     function wireLightbox() {

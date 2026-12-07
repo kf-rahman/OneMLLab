@@ -310,11 +310,22 @@ code{
   font-size: inherit;
 }
 
+/* Wide tables scroll sideways instead of squeezing the page.
+   post.html wraps every rendered table in .table-scroll. */
+.post-content .table-scroll{
+  overflow-x: auto;
+  margin: 18px 0 22px;
+  -webkit-overflow-scrolling: touch;
+}
 .post-content table{
   width: 100%;
   border-collapse: collapse;
   margin: 18px 0 22px;
   font-size: 14px;
+}
+.post-content .table-scroll > table{
+  margin: 0;
+  min-width: 560px; /* below this the columns become unreadable; scroll instead */
 }
 .post-content th,
 .post-content td{
